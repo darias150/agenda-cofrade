@@ -1,0 +1,32 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-11-29T05:01:33.282Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18211571689375283",
+    "historias": [
+      "18100669016435625"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-11-29T05:02:02.403Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1633820512119914",
+    "historias": [
+      "2272232706683002"
+    ],
+    "hora": "2026-11-29T05:02:12.842Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2126904543153881438",
+    "etiquetadas": [
+      "@nazarenovall",
+      "@despojadova"
+    ],
+    "hora": "2026-11-29T05:02:13.963Z"
+  }
+}
