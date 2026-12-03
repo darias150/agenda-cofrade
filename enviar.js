@@ -8,8 +8,8 @@ const fs = require('fs');
 const path = require('path');
 const { hoyMadrid } = require('./render');
 const { instagram, facebook } = require('./publicar/meta');
-//const REDES = [require('./publicar/telegram'), instagram, facebook, require('./publicar/x')];
-const REDES = [require('./publicar/telegram'), instagram, facebook, require('./publicar/x'), require('./publicar/whatsapp')];
+const REDES = [require('./publicar/telegram'), instagram, facebook, require('./publicar/x')];
+//const REDES = [require('./publicar/telegram'), instagram, facebook, require('./publicar/x'), require('./publicar/whatsapp')];
 
 (async () => {
   const fecha = process.argv[2] || hoyMadrid();
