@@ -1,0 +1,31 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-05T05:01:29.373Z"
+  },
+  "instagram": {
+    "ok": false,
+    "error": "Meta 17841421779286288/media_publish: Media ID is not available",
+    "hora": "2026-12-05T05:01:35.372Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1640561668112465",
+    "historias": [
+      "1666751031860261"
+    ],
+    "hora": "2026-12-05T05:01:42.775Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2129078743876420034",
+    "etiquetadas": [
+      "@nazarenovall",
+      "@AtadoValladolid",
+      "@Angustiasva",
+      "@SantaVeraCruz",
+      "@despojadova"
+    ],
+    "hora": "2026-12-05T05:01:43.853Z"
+  }
+}
