@@ -4,9 +4,13 @@
     "hora": "2026-12-05T05:01:29.373Z"
   },
   "instagram": {
-    "ok": false,
-    "error": "Meta 17841421779286288/media_publish: Media ID is not available",
-    "hora": "2026-12-05T05:01:35.372Z"
+    "ok": true,
+    "id": "18001617755846915",
+    "historias": [
+      "17999076039079635"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-05T13:21:32.578Z"
   },
   "facebook": {
     "ok": true,
