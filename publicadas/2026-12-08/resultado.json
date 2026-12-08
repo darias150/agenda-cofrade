@@ -1,0 +1,35 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-08T05:01:51.154Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18135711014490596",
+    "historias": [
+      "18402339439161543"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-08T05:02:24.432Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1644233871078578",
+    "historias": [
+      "998736772875783"
+    ],
+    "hora": "2026-12-08T05:02:33.033Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2130166118719365369",
+    "etiquetadas": [
+      "@Angustiasva",
+      "@nazarenovall",
+      "@SantaVeraCruz",
+      "@despojadova",
+      "@AtadoValladolid"
+    ],
+    "hora": "2026-12-08T05:02:34.267Z"
+  }
+}
