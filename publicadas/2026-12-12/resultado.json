@@ -1,0 +1,31 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-12T05:02:11.317Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "17947270356126280",
+    "historias": [
+      "17917168335573475"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-12T05:02:32.949Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1649091123926186",
+    "historias": [
+      "1485063012986221"
+    ],
+    "hora": "2026-12-12T05:02:41.992Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2131615706747986219",
+    "etiquetadas": [
+      "@SantaVeraCruz"
+    ],
+    "hora": "2026-12-12T05:02:42.895Z"
+  }
+}
