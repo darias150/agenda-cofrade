@@ -1,0 +1,31 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-19T05:01:38.596Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "17930435739204560",
+    "historias": [
+      "18136680742690836"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-19T05:02:08.732Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1657811459720819",
+    "historias": [
+      "1941294250187288"
+    ],
+    "hora": "2026-12-19T05:02:19.815Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2134152329335071046",
+    "etiquetadas": [
+      "@CSagradaCena"
+    ],
+    "hora": "2026-12-19T05:02:20.878Z"
+  }
+}
