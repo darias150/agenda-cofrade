@@ -1,0 +1,34 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-20T05:01:53.232Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18183475693446950",
+    "historias": [
+      "17911562142606489"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-20T05:02:14.219Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1658848726283759",
+    "historias": [
+      "1112575651784879"
+    ],
+    "hora": "2026-12-20T05:02:24.146Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2134514735454548028",
+    "etiquetadas": [
+      "@ExaltacionVa",
+      "@medinacelivll",
+      "@sepulcrova",
+      "@cristodelaluzva"
+    ],
+    "hora": "2026-12-20T05:02:25.271Z"
+  }
+}
