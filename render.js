@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { eventosDelDia } = require('./ical');
 const COFRADIAS = require('./cofradias');
+const config = require('./config');
 
 const ICS = path.join(__dirname, 'data', 'calendario.ics');
 const OUT = path.join(__dirname, 'out');
@@ -72,8 +73,48 @@ function tarjeta(ev, conFigura) {
 
 // historia = true: versión vertical 1080x1920 para las historias de Instagram
 // (cabecera y pie más altos para que la interfaz de Instagram no tape nada)
-function html(fecha, eventos, pag = 1, pags = 1, historia = false) {
+// marca: marca de agua sobre los actos, para que se vea el origen aunque recorten la captura
+//   'diagonal' = web repetida en diagonal · 'logo' = logotipo grande y tenue · 'sello' = web en cada tarjeta · '' = ninguna
+// Se pueden juntar varias separadas por espacios, p. ej. 'logo separador'.
+//   'separador' = web en pequeño entre las tarjetas de los actos
+function marcaDeAgua(marca = '') {
+  const partes = marca.split(/\s+/).filter(Boolean);
+  if (partes.length > 1) {
+    const r = partes.map(marcaDeAgua1);
+    return { css: r.map(x => x.css).join('\n'), div: r.map(x => x.div).join(''), sep: r.map(x => x.sep || '').join('') };
+  }
+  return marcaDeAgua1(partes[0] || '');
+}
+function marcaDeAgua1(marca) {
+  if (marca === 'separador') {
+    return { css: `.sep { flex-shrink: 0; height: calc(var(--s) * 34px); margin: calc(var(--s) * -22px) 0; display: flex; align-items: center;
+      gap: 18px; padding: 0 40px; font-family: 'Cinzel', serif; font-weight: 700; font-size: calc(var(--s) * 15px);
+      letter-spacing: 4px; color: #B08A3E; white-space: nowrap; }
+      .sep::before, .sep::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #C9A44C, transparent); }`,
+      div: '', sep: '<div class="sep">✦ VALLADOLIDCOFRADE.COM ✦</div>' };
+  }
+  if (marca === 'diagonal') {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='560' height='300'><text x='280' y='160' text-anchor='middle' transform='rotate(-24 280 150)' font-family='Cinzel, serif' font-weight='700' font-size='30' letter-spacing='3' fill='%237A1426'>VALLADOLIDCOFRADE.COM</text></svg>`;
+    return { css: `.marca { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .09;
+      background: url("data:image/svg+xml;utf8,${svg.replace(/#/g, '%23')}") repeat; background-position: 0 40px; }`, div: '<div class="marca"></div>' };
+  }
+  if (marca === 'logo') {
+    return { css: `.marca { position: absolute; z-index: 5; pointer-events: none; left: 50%; top: 50%; width: 760px; height: 760px;
+      transform: translate(-50%, -50%); background: #7A1426; opacity: .085;
+      -webkit-mask: url(../assets/logo-vc-silueta.png) center / contain no-repeat;
+              mask: url(../assets/logo-vc-silueta.png) center / contain no-repeat; }`, div: '<div class="marca"></div>' };
+  }
+  if (marca === 'sello') {
+    return { css: `.ev::after { content: 'valladolidcofrade.com'; position: absolute; z-index: 2; right: 16px; bottom: 8px;
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: calc(var(--s) * 16px); letter-spacing: 1px; color: #fff;
+      background: rgba(122,20,38,.55); padding: 2px 10px; border-radius: 999px; }`, div: '' };
+  }
+  return { css: '', div: '' };
+}
+
+function html(fecha, eventos, pag = 1, pags = 1, historia = false, marca = '') {
   const conFigura = eventos.length <= 6;
+  const agua = marcaDeAgua(marca);
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
 <style>
@@ -135,6 +176,8 @@ function html(fecha, eventos, pag = 1, pags = 1, historia = false) {
   .vacio { margin: auto; text-align: center; font-size: 40px; color: #8A7B7B; }
   footer { background: #2A1B1E; color: #E9C46A; text-align: center; padding: 22px; font-size: 30px; font-weight: 600; letter-spacing: 2px; }
   ${historia ? 'header { padding-top: 210px; } footer { padding: 34px 22px 200px; }' : ''}
+  .lista { position: relative; }
+  ${agua.css}
 </style></head><body>
 <header>
   <img class="logo" src="../assets/logo-vc.png" alt="">
@@ -142,7 +185,8 @@ function html(fecha, eventos, pag = 1, pags = 1, historia = false) {
   ${pags > 1 ? `<div class="pag">${pag}/${pags}</div>` : ''}
 </header>
 <main class="lista${eventos.length === 1 ? ' uno' : ''}">
-  ${eventos.length ? eventos.map(e => tarjeta(e, conFigura)).join('') : '<div class="vacio">Hoy no hay actos programados</div>'}
+  ${eventos.length ? eventos.map(e => tarjeta(e, conFigura)).join(agua.sep || '') : '<div class="vacio">Hoy no hay actos programados</div>'}
+  ${agua.div}
 </main>
 <footer>www.valladolidcofrade.com</footer>
 </body></html>`;
@@ -190,8 +234,9 @@ async function render(fecha, opciones = {}) {
     for (let p = 1; p <= pags; p++) {
       const nombre = `${opciones.nombre || fecha}${pags > 1 ? `-${p}` : ''}`;
       const trozo = eventos.slice((p - 1) * porPag, p * porPag);
-      imagenes.push(await captura(nombre, html(fecha, trozo, p, pags), 1350));
-      if (opciones.historias) historias.push(await captura(`${nombre}-historia`, html(fecha, trozo, p, pags, true), 1920));
+      const marca = opciones.marca !== undefined ? opciones.marca : (config.marcaAgua || '');
+      imagenes.push(await captura(nombre, html(fecha, trozo, p, pags, false, marca), 1350));
+      if (opciones.historias) historias.push(await captura(`${nombre}-historia`, html(fecha, trozo, p, pags, true, marca), 1920));
     }
   } finally {
     await browser.close();
