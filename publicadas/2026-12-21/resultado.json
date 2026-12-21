@@ -1,0 +1,31 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-21T05:01:38.573Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18171029512538113",
+    "historias": [
+      "18222116860314984"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-21T05:01:57.564Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1659909362844362",
+    "historias": [
+      "1648036149899364"
+    ],
+    "hora": "2026-12-21T05:02:05.212Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2134877043804324297",
+    "etiquetadas": [
+      "@Angustiasva"
+    ],
+    "hora": "2026-12-21T05:02:06.378Z"
+  }
+}
