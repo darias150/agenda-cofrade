@@ -1,0 +1,32 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2026-12-27T05:01:42.470Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18001562772028306",
+    "historias": [
+      "18139272430681067"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2026-12-27T05:02:02.839Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1666738412161457",
+    "historias": [
+      "2477691889429432"
+    ],
+    "hora": "2026-12-27T05:02:09.536Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2137051388706230720",
+    "etiquetadas": [
+      "@ExaltacionVa",
+      "@PreciosaSangreV"
+    ],
+    "hora": "2026-12-27T05:02:10.475Z"
+  }
+}
