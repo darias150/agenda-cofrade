@@ -1,0 +1,31 @@
+{
+  "telegram": {
+    "ok": true,
+    "hora": "2027-01-02T05:02:00.627Z"
+  },
+  "instagram": {
+    "ok": true,
+    "id": "18115479592918751",
+    "historias": [
+      "18119525102125822"
+    ],
+    "via": "usuario del sistema del portfolio",
+    "hora": "2027-01-02T05:02:23.602Z"
+  },
+  "facebook": {
+    "ok": true,
+    "id": "502071383149501_1673673641467934",
+    "historias": [
+      "29400899429552411"
+    ],
+    "hora": "2027-01-02T05:02:32.719Z"
+  },
+  "x": {
+    "ok": true,
+    "id": "2139225812435894701",
+    "etiquetadas": [
+      "@oracionhuertova"
+    ],
+    "hora": "2027-01-02T05:02:33.488Z"
+  }
+}
